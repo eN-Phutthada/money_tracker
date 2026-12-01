@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Money Tracker</string>
+    <string name="app_subtitle">การเงินส่วนบุคคล</string>
+    <string name="design_system_tag">NOTHING OS DESIGN</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">ภาพรวม</string>
+    <string name="nav_transactions">รายการ</string>
+    <string name="nav_budget">งบประมาณ</string>
+    <string name="nav_system">ระบบ</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">ภาพรวมการเงิน</string>
+    <string name="dashboard_greeting_default">สรุปกระแสเงินสด</string>
+    <string name="dashboard_greeting_named">สวัสดี %1$s</string>
+    <string name="dashboard_total_balance">ยอดเงินคงเหลือสุทธิ</string>
+    <string name="dashboard_period_balance">ยอดสุทธิรอบนี้</string>
+    <string name="dashboard_daily_allowance">โควตาใช้จ่ายรายวัน</string>
+    <string name="dashboard_today_remaining">โควตาคงเหลือวันนี้</string>
+    <string name="dashboard_dynamic_quota">โควตาคำนวณจริง: %1$s / วัน</string>
+    <string name="dashboard_apply_quota">ใช้โควตานี้</string>
+    <string name="dashboard_charts_title">กราฟกระแสเงินสด</string>
+    <string name="dashboard_chart_spline">แนวโน้ม 6 เดือน</string>
+    <string name="dashboard_chart_donut">สัดส่วนหมวดหมู่</string>
+    <string name="dashboard_recent_transactions">รายการล่าสุด</string>
+    <string name="dashboard_upcoming_payments">รายการตั้งเวลาจ่าย</string>
+    <string name="dashboard_wallet_health">สุขภาพกระเป๋าเงิน</string>
+    <string name="dashboard_view_all">ดูทั้งหมด</string>
+    <string name="dashboard_manage">จัดการ</string>
+    <string name="dashboard_surplus">เกินดุล</string>
+    <string name="dashboard_deficit">ขาดดุล</string>
+    <string name="dashboard_hide_balance">ซ่อนยอดเงิน</string>
+    <string name="dashboard_show_balance">แสดงยอดเงิน</string>
+    <string name="dashboard_hidden_amount">••••••</string>
+    <string name="dashboard_empty_recent">ยังไม่มีรายการธุรกรรมในช่วงเวลานี้</string>
+    <string name="dashboard_empty_schedules">ไม่มีรายการตั้งเวลาจ่ายที่กำลังจะถึง</string>
+    <string name="dashboard_empty_chart">เพิ่มรายจ่ายเพื่อดูสัดส่วนตามหมวดหมู่</string>
+
+    <!-- Periods -->
+    <string name="period_monthly">รายเดือน</string>
+    <string name="period_yearly">รายปี</string>
+    <string name="period_all_time">ทั้งหมด</string>
+    <string name="period_all_time_label">ภาพรวมสะสมทั้งหมด</string>
+
+    <!-- Cashflow Pillars & Nature -->
+    <string name="pillar_income">รายรับ</string>
+    <string name="pillar_expense">รายจ่าย</string>
+    <string name="pillar_savings">เงินออม</string>
+    <string name="pillar_withdrawal">ถอนเงินออม</string>
+    <string name="cost_nature_fixed">รายจ่ายคงที่</string>
+    <string name="cost_nature_variable">รายจ่ายผันแปร</string>
+
+    <!-- Common Actions -->
+    <string name="action_save">บันทึก</string>
+    <string name="action_cancel">ยกเลิก</string>
+    <string name="action_add">เพิ่มรายการ</string>
+    <string name="action_delete">ลบ</string>
+    <string name="action_edit">แก้ไข</string>
+    <string name="action_scan_slip">สแกนสลิป</string>
+    <string name="action_data_management">จัดการข้อมูลและสำรอง</string>
+    <string name="action_pin_settings">ความปลอดภัยและรหัส PIN</string>
+    <string name="action_back">ย้อนกลับ</string>
+    <string name="action_pay">จ่าย</string>
+    <string name="action_skip">ข้าม</string>
+    <string name="action_pause">พักชั่วคราว</string>
+    <string name="action_resume">เปิดใช้งาน</string>
+    <string name="action_confirm">ยืนยัน</string>
+
+    <!-- Wallet Health Diagnostic -->
+    <string name="health_score_fmt">%1$d/100</string>
+    <string name="health_tier_optimal">ยอดเยี่ยม</string>
+    <string name="health_tier_healthy">มั่นคง</string>
+    <string name="health_tier_fair">เฝ้าระวัง</string>
+    <string name="health_tier_critical">วิกฤต</string>
+    <string name="health_runway_label">อยู่ได้อีก</string>
+    <string name="health_runway_days">%1$d วัน</string>
+    <string name="health_burn_label">อัตราใช้จ่าย</string>
+    <string name="health_burn_fmt">%1$.1fx</string>
+    <string name="health_suggested_label">โควตาแนะนำ</string>
+    <string name="health_dim_pace">ความเร็วการใช้จ่าย</string>
+    <string name="health_dim_commitment">ความคุ้มครองบิลคงที่</string>
+    <string name="health_dim_savings">วินัยการออม</string>
+    <string name="health_dim_runway">ระยะเวลาเงินสำรอง</string>
+    <string name="health_status_pace_excellent">ยังไม่มีรายจ่ายผันแปร</string>
+    <string name="health_status_pace_on_track">ตามแผน (ใช้ไป %1$d%%)</string>
+    <string name="health_status_pace_slightly_fast">เร็วกว่าแผนเล็กน้อย (%1$.1fx)</string>
+    <string name="health_status_pace_fast_warning">ใช้จ่ายเร็ว (%1$.1fx)</string>
+    <string name="health_status_pace_critical_fast">ใช้จ่ายเร็ววิกฤต (%1$.1fx)</string>
+    <string name="health_status_commitment_cleared">ชำระบิลคงที่ครบแล้ว</string>
+    <string name="health_status_commitment_secured">เงินสำรองพอจ่าย 100%%</string>
+    <string name="health_status_commitment_risk">ครอบคลุมบิลคงที่ %1$d%%</string>
+    <string name="health_status_savings_no_target">ยังไม่ได้ตั้งเป้าออม</string>
+    <string name="health_status_savings_leakage">พบการถอนเงินออม</string>
+    <string name="health_status_savings_hit">ออมถึงเป้าหมายแล้ว</string>
+    <string name="health_status_savings_accumulating">คืบหน้า %1$d%%</string>
+    <string name="health_status_runway_sufficient">อยู่ได้ %1$d วัน</string>
+    <string name="health_status_runway_short">อยู่ได้ %1$d วัน (ขาด %2$d วัน)</string>
+
+    <!-- Quick Add & Calculator -->
+    <string name="quick_add_new">บันทึกรายการใหม่</string>
+    <string name="quick_add_edit">แก้ไขรายการ</string>
+    <string name="quick_add_title_label">ชื่อรายการ</string>
+    <string name="quick_add_note_label">หมายเหตุ (ไม่บังคับ)</string>
+    <string name="quick_add_category_label">หมวดหมู่</string>
+    <string name="quick_add_installment_toggle">รายการผ่อนชำระ</string>
+    <string name="quick_add_installment_current">งวดปัจจุบัน</string>
+    <string name="quick_add_installment_total">จำนวนงวดรวม</string>
+    <string name="quick_add_installment_lender">ผู้ให้บริการ (เช่น SPayLater)</string>
+    <string name="quick_add_schedule_toggle">ตั้งเวลาจ่ายซ้ำอัตโนมัติ</string>
+    <string name="quick_add_auto_record">บันทึกอัตโนมัติเมื่อถึงกำหนด</string>
+    <string name="quick_add_invalid_amount">กรุณากรอกจำนวนเงินที่มากกว่า 0</string>
+    <string name="freq_one_time">ครั้งเดียว</string>
+    <string name="freq_daily">ทุกวัน</string>
+    <string name="freq_weekly">ทุกสัปดาห์</string>
+    <string name="freq_monthly">ทุกเดือน</string>
+    <string name="freq_yearly">ทุกปี</string>
+
+    <!-- Categories -->
+    <string name="cat_food">อาหาร/ของกิน</string>
+    <string name="cat_coffee">กาแฟ/เครื่องดื่ม</string>
+    <string name="cat_transport">การเดินทาง</string>
+    <string name="cat_shopping">ช้อปปิ้ง</string>
+    <string name="cat_housing">ที่อยู่อาศัย</string>
+    <string name="cat_utilities">สาธารณูปโภค</string>
+    <string name="cat_entertainment">บันเทิง/พักผ่อน</string>
+    <string name="cat_health">สุขภาพ/ยา</string>
+    <string name="cat_installment">ผ่อนชำระ/หนี้สิน</string>
+    <string name="cat_salary">เงินเดือน</string>
+    <string name="cat_side_hustle">ขายของ/รายได้เสริม</string>
+    <string name="cat_savings">เงินออม/DCA</string>
+    <string name="cat_savings_withdrawal">ถอนเงินออม</string>
+    <string name="cat_other">อื่นๆ</string>
+
+    <!-- Slip Scanner -->
+    <string name="slip_scanner_title">สแกนสลิปบนเครื่อง 100%</string>
+    <string name="slip_pick_single">เลือกสลิป</string>
+    <string name="slip_pick_batch">เลือกหลายสลิป</string>
+    <string name="slip_take_photo">ถ่ายภาพ</string>
+    <string name="slip_scanning">กำลังถอดรหัส QR และ OCR ภาษาไทยบนเครื่อง...</string>
+    <string name="slip_unrecognized">ไม่พบข้อมูลสลิปธนาคารไทยหรือใบเสร็จในรูปภาพ</string>
+    <string name="slip_duplicate_warning">อาจเป็นรายการซ้ำกับข้อมูลที่บันทึกไว้แล้ว</string>
+    <string name="slip_confidence_fmt">ความมั่นใจ %1$d%%</string>
+    <string name="slip_items_count">พบสินค้า %1$d รายการ</string>
+    <string name="slip_save_all">บันทึกทั้งหมดที่ไม่ซ้ำ (%1$d)</string>
+    <string name="slip_saved_count">บันทึกสลิปแล้ว %1$d รายการ</string>
+    <string name="slip_empty_hint">เลือกรูปสลิปโอนเงินไทยหรือใบเสร็จ 7-Eleven ทำงานบนเครื่อง 100%%</string>
+
+    <!-- Transactions Ledger -->
+    <string name="transactions_title">ประวัติธุรกรรม</string>
+    <string name="transactions_search_hint">ค้นหาชื่อ หมวดหมู่ หรือบันทึก...</string>
+    <string name="transactions_filter_all">ทั้งหมด</string>
+    <string name="transactions_filter_installments">ผ่อนชำระ</string>
+    <string name="transactions_advance_installment">งวดถัดไป</string>
+    <string name="transactions_installment_badge">งวด %1$d/%2$d</string>
+    <string name="transactions_view_slip">ดูสลิป</string>
+    <string name="transactions_empty">ไม่พบรายการที่ตรงกับตัวกรอง</string>
+
+    <!-- Scheduled Payments -->
+    <string name="scheduled_title">รายการตั้งเวลาจ่าย</string>
+    <string name="scheduled_presets_title">เทมเพลตยอดนิยม</string>
+    <string name="scheduled_due_today">ครบกำหนดวันนี้</string>
+    <string name="scheduled_overdue_days">เลยกำหนด %1$d วัน</string>
+    <string name="scheduled_due_in_days">อีก %1$d วัน</string>
+    <string name="scheduled_status_paused">พักชั่วคราว</string>
+    <string name="scheduled_status_completed">เสร็จสิ้น</string>
+    <string name="preset_rent">ค่าเช่า/หอพัก</string>
+    <string name="preset_internet">ค่าอินเทอร์เน็ต</string>
+    <string name="preset_phone">ค่าโทรศัพท์</string>
+    <string name="preset_streaming">ค่าสตรีมมิ่ง</string>
+    <string name="preset_salary">เงินเดือนประจำ</string>
+
+    <!-- Budget -->
+    <string name="budget_title">แผนงบประมาณ</string>
+    <string name="budget_presets_title">สูตรจัดสรรงบประมาณ</string>
+    <string name="budget_preset_50_30_20">50 / 30 / 20</string>
+    <string name="budget_preset_60_20_20">60 / 20 / 20</string>
+    <string name="budget_preset_40_30_30">40 / 30 / 30</string>
+    <string name="budget_planned_income">รายรับเป้าหมายต่อเดือน</string>
+    <string name="budget_daily_allowance">โควตาใช้จ่ายต่อวัน</string>
+    <string name="budget_monthly_savings">เป้าหมายออมต่อเดือน</string>
+    <string name="budget_fixed_costs">งบรายจ่ายคงที่</string>
+    <string name="budget_pending_salary">เงินเดือนรอเข้า (เสริมโควตา)</string>
+    <string name="budget_auto_sync">ซิงค์รายจ่ายคงที่กับรายการตั้งเวลาอัตโนมัติ</string>
+    <string name="budget_sync_now">ซิงค์จากรายการตั้งเวลาทันที</string>
+    <string name="budget_expected_ending">ยอดเงินคงเหลือคาดการณ์สิ้นเดือน</string>
+
+    <!-- Security & PIN -->
+    <string name="pin_lock_title">ล็อกความปลอดภัย</string>
+    <string name="pin_lock_subtitle">กรอกรหัส PIN 6 หลัก หรือสแกนไบโอเมตริกซ์</string>
+    <string name="pin_wrong_error">รหัส PIN ไม่ถูกต้อง กรุณาลองใหม่</string>
+    <string name="pin_biometric_button">ปลดล็อกด้วยไบโอเมตริกซ์</string>
+    <string name="pin_biometric_prompt_title">ปลดล็อก Money Tracker</string>
+    <string name="pin_biometric_prompt_subtitle">ยืนยันตัวตนเพื่อเข้าถึงข้อมูลการเงิน</string>
+    <string name="pin_settings_title">ความปลอดภัยและ PIN</string>
+    <string name="pin_enable_label">เปิดใช้งานรหัส PIN 6 หลัก</string>
+    <string name="pin_change_label">เปลี่ยนรหัส PIN</string>
+    <string name="pin_disable_label">ปิดการใช้งานรหัส PIN</string>
+    <string name="pin_biometrics_toggle">อนุญาตปลดล็อกด้วยลายนิ้วมือ/ใบหน้า</string>
+    <string name="pin_enter_new">ตั้งรหัส PIN 6 หลักใหม่</string>
+    <string name="pin_confirm_new">ยืนยันรหัส PIN 6 หลักอีกครั้ง</string>
+    <string name="pin_mismatch">รหัส PIN ทั้งสองครั้งไม่ตรงกัน</string>
+    <string name="pin_saved">อัปเดตความปลอดภัย PIN แล้ว</string>
+
+    <!-- Data Management -->
+    <string name="data_management_title">จัดการข้อมูล</string>
+    <string name="data_export_json">ส่งออกสำรองข้อมูล JSON (v2.0.0)</string>
+    <string name="data_export_json_desc">ใช้งานร่วมกับ Money Tracker เวอร์ชัน Flutter และ Android ได้</string>
+    <string name="data_import_json">กู้คืนข้อมูลจากไฟล์ JSON</string>
+    <string name="data_import_json_desc">แทนที่ข้อมูลปัจจุบันด้วยไฟล์สำรองที่เลือก</string>
+    <string name="data_export_csv">ส่งออกประวัติธุรกรรม CSV</string>
+    <string name="data_export_csv_desc">ไฟล์ตารางสำหรับเปิดใน Excel หรือ Sheets</string>
+    <string name="data_clear_all">ล้างข้อมูลทั้งหมดในเครื่อง</string>
+    <string name="data_clear_all_desc">ลบธุรกรรมและรายการตั้งเวลาทั้งหมดถาวร</string>
+    <string name="data_clear_confirm">ยืนยันการล้างข้อมูลทั้งหมด? การดำเนินการนี้ไม่สามารถย้อนกลับได้</string>
+    <string name="data_status_exported">ส่งออกข้อมูลสำเร็จ</string>
+    <string name="data_status_restored">กู้คืนแล้ว %1$d รายการ และ %2$d ตั้งเวลาจ่าย</string>
+    <string name="data_status_cleared">ล้างข้อมูลในเครื่องเรียบร้อยแล้ว</string>
+    <string name="data_status_failed">ดำเนินการไม่สำเร็จ กรุณาตรวจสอบรูปแบบไฟล์</string>
+
+    <!-- System Settings -->
+    <string name="system_title">ตั้งค่าระบบ</string>
+    <string name="system_profile_label">ชื่อผู้ใช้ (สำหรับแยกสลิปรับ/โอนออก)</string>
+    <string name="system_theme_label">ธีมหน้าจอ</string>
+    <string name="system_theme_system">ตามระบบ</string>
+    <string name="system_theme_light">สว่าง</string>
+    <string name="system_theme_dark">มืด</string>
+    <string name="system_language_label">ภาษา</string>
+    <string name="system_lang_system">ตามระบบ</string>
+    <string name="system_lang_th">ไทย</string>
+    <string name="system_lang_en">English</string>
+    <string name="system_slip_autosave">บันทึกสลิปที่สแกนอัตโนมัติ</string>
+</resources>

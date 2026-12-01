@@ -1,195 +1,94 @@
-# AGENTS.md - Guidelines & Development Rules for Money Tracker
+# AGENTS.md - Guidelines & Development Rules for Money Tracker (Native Android)
 
-> **Project**: Money Tracker
-> **Tech Stack**: Flutter (Dart), GetX State Management, Nothing OS Design System  
-> **Target Platforms**: Mobile (iOS / Android) & Desktop (Windows / macOS / Web)
-
----
-
-## 1. Core Architecture & Philosophy
-
-- **Framework**: Flutter with **GetX** (`GetxController`, `GetView`, `Obx`, `AppRoutes`).
-- **Design Language**: **Nothing OS Industrial Design System** (Squircle geometry, 0.8px hairline borders, Share Tech Mono numbers, Space Grotesk typography, Nothing LED indicators, and Nothing Red `#D71921` accents).
-- **Dual Form Factor (Mobile & Desktop)**:
-  - **Mobile (< 800px)**: Single-column scroll, floating liquid glass dock, bottom sheet modals (`Get.bottomSheet(..., isScrollControlled: true)`).
-  - **Desktop (>= 800px)**: Bento Grid canvas, collapsible sidebar command rail, glass dialog modals (`AppGlassDialog`), and full keyboard navigation shortcuts (`N`, `H`, `T`, `S`, `D`, `M`, `P`, `L`, `1-3`).
+> **Project**: Money Tracker  
+> **Tech Stack**: 100% Kotlin, Jetpack Compose (Material 3), MVVM + Clean Architecture, Hilt, Room, DataStore, Navigation Compose, Nothing OS Design System  
+> **Target Platform**: Native Android (`minSdk = 26`, `compileSdk = 35`, `targetSdk = 35`)
 
 ---
 
-## 2. 🚨 Critical Rules & Zero-Tolerance Constraints
+## 0. Agent Team Operating Contract (Stable Prefix)
 
-### 2.1 ห้าม Hardcode ภาษาเด็ดขาด (No Hardcoded Strings)
-- **ทุกข้อความที่เป็น User-Facing** (รวมถึงชื่อปุ่ม, ข้อความช่วยเหลือ, หน่วยนับ เช่น `'วัน'`, `'บาท'`, `'ครั้ง'`, สัญลักษณ์, และคำแนะนำ) **ต้องใช้ระบบภาษาผ่าน GetX Translation เสมอ**
-- **ไฟล์เก็บคำแปล**: `lib/app/translations/app_translations.dart`
-  - ต้องใส่คู่กันทั้งภาษาไทย (`th`) และภาษาอังกฤษ (`en`)
-  - ใช้งานผ่าน `.tr` หรือ `.trParams({'key': value})` เสมอ
-  - ❌ **ห้ามเด็ดขาด**: `Text('วัน')`, `Text('บันทึกสำเร็จ')`, `Text('Days left')`
-  - ✅ **ถูกต้อง**: `Text('days_unit'.tr)`, `Text('save_success_title'.tr)`, `Text('days_left'.trParams({'days': '$days'}))`
+### 0.1 Project & Environment
+- **Repo**: `money_tracker` — Native Android (`com.phutthada.money_tracker`), Gradle Kotlin DSL + `gradle/libs.versions.toml`, Hilt DI, Room + Jetpack DataStore local persistence, 100% on-device Thai bank slip QR/OCR engine (`Tesseract4Android` + `ML Kit` + `ZXing`), EN/TH string resources (`values/` & `values-th/`), and Supabase offline-first sync blueprint.
+- **Orchestrator & Thinking**:
+  - `@coordinator`: Gemini 4 Neon (`high` for planning and review; `xhigh` only when stuck on a single deep bug).
+  - Workers (`@slip-engine`, `@finance-core`, `@ui-i18n`): Gemini 4 Hydrogen.
+  - `@verifier`: Runs on a **different model than the workers** (Gemini 4 Neon) and **never edits files**.
+  - Never pass `thinking_budget`. Keep stable rules at the top of every prompt so implicit prefix caching kicks in.
 
-### 2.2 Clean Code & Lint Cleanliness
-- **ห้ามปล่อยให้มี Unused Import หรือ Unused Variable**:
-  - เมื่อปรับโค้ดหรือลบฟังก์ชัน ต้องตรวจสอบและลบ `import` ที่ไม่ได้ใช้งานออกทันที (เช่น `flutter_animate`, `intl`)
-  - ห้ามประกาศตัวแปรทิ้งไว้โดยไม่มีการเรียกใช้งาน (`The value of the local variable isn't used`)
+### 0.2 Verification Commands (Exact)
+- **Unit tests + Debug APK build**: `.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug --no-daemon --console=plain` (must exit 0 with zero Kotlin warnings)
+- **Scoped worker suites**:
+  - `@slip-engine`: `.\gradlew.bat :app:testDebugUnitTest --tests "com.phutthada.moneytracker.data.ocr.*" --tests "com.phutthada.moneytracker.domain.usecase.calculator.*" --no-daemon`
+  - `@finance-core`: `.\gradlew.bat :app:testDebugUnitTest --tests "com.phutthada.moneytracker.domain.usecase.dashboard.*" --tests "com.phutthada.moneytracker.domain.usecase.schedule.*" --tests "com.phutthada.moneytracker.data.backup.*" --no-daemon`
+  - `@ui-i18n`: `.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug --no-daemon --console=plain`
+- **Optional Android Lint check (when explicitly requested)**: `.\gradlew.bat :app:lintDebug --no-daemon`
 
-### 2.3 การออกแบบสไตล์ Nothing OS & ระบบฟอนต์ไทยสไตล์ Krungthai Smart
-- **Typography**:
-  - ตัวเลขสถิติ, ยอดเงิน, คะแนน: ใช้ `GoogleFonts.shareTechMono` หรือ `NothingTypography.mono`
-  - ข้อความทั่วไป, หัวข้อ, บันทึก: ใช้ `GoogleFonts.spaceGrotesk` หรือ `NothingTypography.grotesk`
-  - **ฟอนต์ภาษาไทย (Krungthai Smart Style)**:
-    - ฟอนต์ไทยหลักใช้สไตล์โมเดิร์นแบงก์กิ้งไร้หัว (Loopless) แบบเดียวกับ Krungthai Smart / Krungthai NEXT โดยใช้ฟอนต์ **Prompt** ที่พัฒนาโดย **Cadson Demak** (ผู้พัฒนาเดียวกัน)
-    - รองรับ fallback ตรงตามน้ำหนักตัวอักษรด้วย `NothingTypography.thaiFallback(weight)` หรือเรียกใช้ผ่าน `NothingTypography.prompt(...)`, `NothingTypography.grotesk(...)`, หรือ `NothingTypography.mono(...)`
-    - ห้ามฮาร์ดโค้ด fallback ลอยๆ เป็น `['Prompt', 'sans-serif']` โดยไม่ดึง family name ผ่าน `GoogleFonts.prompt(fontWeight: ...)` เนื่องจากระบบ `google_fonts` กำหนด internal family แยกตามน้ำหนัก (`Prompt_regular`, `Prompt_600`, `Prompt_700`)
-- **Border & Surfaces**:
-  - เส้นขอบคมกริบแบบ Hairline: `width: 0.8` (ห้ามใช้เส้นขอบหนา 1.5 - 2.0 เว้นแต่เป็น Focus border ของ input field)
-  - ความโค้ง Squircle:
-    - การ์ดหลัก: `borderRadius: 28`
-    - กล่องข้อความ / Pill สถานะ: `borderRadius: 12` - `14`
-    - ป็อปอัป / ชีท: `borderRadius: 22` - `28`
-- **LED & Segmented Indicators**:
-  - แสดงสถานะด้วย `NothingLedIndicator` (มีเอฟเฟกต์กะพริบ `isPulsing` เมื่ออยู่ในสถานะวิกฤต)
-  - มาตรวัดความคืบหน้าแบบแบ่งส่วน: ใช้ `NothingSegmentedBar` (ห้ามใช้แถบ LinearProgress ทึบธรรมดา)
+### 0.3 Agent Ownership Matrix
+Every agent owns a strictly disjoint write scope. User talks only to `@coordinator`.
 
-### 2.4 งดใช้ Emoji ทั้งระบบเด็ดขาด (Zero Emoji Tolerance - Use Icons Only)
-- **ห้ามใช้ Emoji ตัวอักษรภาพในทุกส่วนของระบบ**:
-  - ครอบคลุมทั้งในไฟล์ UI, Widgets, Controller, Model, ข้อมูลจำลอง (Mock), และไฟล์คำแปลภาษา `app_translations.dart` (ทั้งภาษาไทยและอังกฤษ)
-  - ❌ **ห้ามเด็ดขาด**: `Text('💰 รายรับ')`, `Text('⚠️ คำเตือน')`, `'category': '🍕 อาหาร'`
-  - ✅ **ถูกต้อง**: ใช้ Material Glyph Icons คู่กับข้อความ เช่น `Icon(Icons.south_west_rounded)` คู่กับ `Text('total_inflow'.tr)`
-- **เหตุผล**: เพื่อรักษาความคมชัด สะอาดตา และความงามเชิงอุตสาหกรรม (Industrial Aesthetics) ตามแนวทาง Nothing OS
+| Agent | OWNS (write scope) | MUST NOT TOUCH | DONE MEANS | REPORTS TO |
+|---|---|---|---|---|
+| `@slip-engine` | `app/src/main/kotlin/com/phutthada/moneytracker/domain/model/BankSlipData.kt`, `app/src/main/kotlin/com/phutthada/moneytracker/data/ocr/**`, `app/src/main/kotlin/com/phutthada/moneytracker/data/local/storage/SlipFileStorage.kt`, `app/src/main/kotlin/com/phutthada/moneytracker/domain/usecase/slip/**`, `app/src/main/kotlin/com/phutthada/moneytracker/domain/usecase/calculator/**`, `app/src/test/kotlin/com/phutthada/moneytracker/data/ocr/**`, `app/src/test/kotlin/com/phutthada/moneytracker/domain/usecase/calculator/**` | `local.properties`, `.env*`, `config.json`, `app/src/main/kotlin/com/phutthada/moneytracker/feature/**`, `app/src/main/kotlin/com/phutthada/moneytracker/core/designsystem/**`, `app/src/main/res/**`, `gradle/libs.versions.toml` | Scoped slip/calculator Gradle tests pass + `:app:assembleDebug` = 0 Kotlin warnings + every finding cites `path:line` | `@verifier` |
+| `@finance-core` | `app/src/main/kotlin/com/phutthada/moneytracker/domain/model/{Transaction,BudgetPlan,ScheduledPayment,WalletHealth,AppSettings}.kt`, `app/src/main/kotlin/com/phutthada/moneytracker/domain/repository/**`, `app/src/main/kotlin/com/phutthada/moneytracker/domain/usecase/{dashboard,schedule,backup}/**`, `app/src/main/kotlin/com/phutthada/moneytracker/data/{local/db,local/datastore,backup,repository}/**`, `app/src/main/kotlin/com/phutthada/moneytracker/core/{di,security,common}/**`, `app/src/main/kotlin/com/phutthada/moneytracker/MoneyTrackerApp.kt`, `app/src/test/kotlin/com/phutthada/moneytracker/domain/usecase/{dashboard,schedule}/**`, `app/src/test/kotlin/com/phutthada/moneytracker/data/backup/**` | `local.properties`, `.env*`, `config.json`, `app/src/main/kotlin/com/phutthada/moneytracker/data/ocr/**`, `app/src/main/kotlin/com/phutthada/moneytracker/feature/**`, `app/src/main/kotlin/com/phutthada/moneytracker/core/designsystem/**`, `app/src/main/res/**`, `gradle/libs.versions.toml` | Scoped quota/rollback/backup Gradle tests pass + `:app:assembleDebug` = 0 Kotlin warnings + JSON v2.0.0 schema compatibility intact | `@verifier` |
+| `@ui-i18n` | `app/src/main/kotlin/com/phutthada/moneytracker/core/designsystem/**`, `app/src/main/kotlin/com/phutthada/moneytracker/core/navigation/**`, `app/src/main/kotlin/com/phutthada/moneytracker/feature/**`, `app/src/main/kotlin/com/phutthada/moneytracker/MainActivity.kt`, `app/src/main/res/**` | `app/src/main/kotlin/com/phutthada/moneytracker/data/**`, `app/src/main/kotlin/com/phutthada/moneytracker/domain/**`, `app/src/main/kotlin/com/phutthada/moneytracker/core/{di,security,common}/**`, `gradle/libs.versions.toml`, `local.properties` | `:app:testDebugUnitTest :app:assembleDebug` passes with 0 Kotlin warnings + EN/TH `strings.xml` key parity + zero hardcoded strings/emojis + Nothing OS layout/overflow compliance | `@verifier` |
+| `@verifier` | **None** (strictly read-only) | **All files** (never edits) | Opens every cited `path:line`, reruns `.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug --no-daemon --console=plain`, checks EN/TH `strings.xml` parity, pastes exact **last 20 lines**, rejects any unbacked claim/number; **max 2 reject rounds** then escalates remaining failures to user via `@coordinator` | `@coordinator` |
 
-### 2.5 ป้องกัน Text ล้นขอบและการตัดทอนจนอ่านไม่ครบ (Text Overflow & Layout Safety)
-- **ห้ามปล่อยให้ Text ล้นขอบจอหรือตัดทอนจนอ่านไม่รู้เรื่อง**:
-  - เมื่อมีข้อความภาษาไทยที่มีสระบน-ล่าง หรือข้อความยาว ต้องรองรับขนาดหน้าจอที่หลากหลาย (ตั้งแต่ Mobile หน้าจอแคบ 320px ไปจนถึง Desktop)
-  - ใช้ `FittedBox(fit: BoxFit.scaleDown)` สำหรับตัวเลขสถิติ, ยอดเงินสำคัญ หรือ Label ขนาดสั้นในตารางคอลัมน์
-  - ใช้ `Expanded` หรือ `Flexible` ครอบข้อความเสมอเมื่ออยู่ใน `Row`
-  - ใช้ `NothingTypography.safeSpacing(text, baseSpacing)` ป้องกันไม่ให้ `letterSpacing` ทำให้ข้อความภาษาไทยสระซ้อนหรือล้นเกินกรอบ
-  - ข้อความคำแนะนำ (Advice / Insight): อนุญาตให้ขึ้นบรรทัดใหม่ได้ (`maxLines: 2` หรือมากกว่า) ห้ามตัดทิ้งจนผู้ใช้ไม่สามารถเข้าใจเนื้อหา
+### 0.4 Done Means (Global Ship Gate)
+1. Every reported bug, audit item, or change cites exact `path:line` (1-based).
+2. `@verifier` opens every cited file and reruns `.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug --no-daemon --console=plain` itself, pasting the exact last 20 lines of output.
+3. Any metric or count without a backing command output is automatically rejected.
+4. After at most **2 reject rounds**, unresolved issues escalate directly to the user with exact failing files, lines, and outputs.
 
----
+### 0.5 Never (Hard Red Lines)
+- **Never** read, print, edit, or commit `.env*`, `config.json`, `*.jks`, `*.keystore`, or `local.properties` secrets.
+- **Never** edit files outside your `OWNS` paths.
+- **Never** hardcode user-facing strings in Compose UI or ViewModels (always use `stringResource(R.string.*)` with matching keys in `app/src/main/res/values/strings.xml` and `app/src/main/res/values-th/strings.xml`).
+- **Never** add emojis anywhere in `app/src/` or `strings.xml` (Material Icons only; use `Icons.AutoMirrored.*` where mirrored icons exist).
+- **Never** pretend a test or build ran; report exact failures and the next fix.
+- **Never** install dependencies/binaries, `git push`, deploy, delete user data, or spend money without explicit user approval.
+- **Never** ask for API keys or secrets in chat (use environment variables such as `GEMINI_API_KEY` only).
+- **Never** send `thinking_budget`.
 
-## 3. Directory Structure & Key Files
-
-```
-lib/
-├── app/
-│   ├── data/
-│   │   ├── models/           # TransactionItem, BudgetPlan, WalletHealthModel
-│   │   └── services/         # StorageService (SharedPreferences), SecurityService
-│   ├── modules/
-│   │   ├── dashboard/        # DashboardView, DesktopDashboardView, MobileDashboardView
-│   │   │   ├── controllers/  # DashboardController (Single Source of Truth)
-│   │   │   └── widgets/      # BalanceCard, DailyAllowanceCard, FlFinanceChartCard,
-│   │   │                     # RecentTransactionsCard, WalletHealthDiagnosticSheet
-│   │   ├── budget/           # BudgetSettingsView, BudgetController
-│   │   ├── transactions/     # TransactionsListView, QuickAddBottomSheet
-│   │   ├── security/         # PinLockView, PinSettingsView, SecurityController
-│   │   └── data_management/  # Backup, Restore, JSON/CSV Export
-│   ├── routes/               # AppRoutes, AppPages
-│   ├── theme/                # AppColors, AppTheme, AppPopupDecorations
-│   ├── translations/         # AppTranslations (TH & EN)
-│   └── widgets/              # NothingUiComponents, ModernAppBar, LiquidGlassNavDock
-```
+### 0.6 Tools — `gemini-api` CLI Block
+The `gemini-api` Antigravity plugin (`gemini-api-cli` skill + `gemini-api-docs` MCP server) is installed. When using the `gemini-api` CLI (requires the `gemini-api` binary on `PATH` and `GEMINI_API_KEY` from the environment — ask the user before installing):
+- **Deep Research (always background + poll)**:
+  - `RUN_ID=$(gemini-api agent run "<prompt>" --agent deep-research-preview-04-2026 --background --jq '.id')`
+  - `gemini-api agent status "$RUN_ID" --jq '.status'`
+- **Images**: `gemini-api image "<prompt>" --aspect-ratio 16:9 --image-size 2K --out ./out.png`
+- **Video**: `VID_ID=$(gemini-api video "<prompt>" -m gemini-omni-1.2-flash --aspect-ratio 16:9 --resolution 1080p --async)` then `gemini-api video --resume "$VID_ID" --out ./out.mp4`
+- **Voice / TTS**: `gemini-api tts "<text>" -v Kore --out ./out.wav`
+- **Media handling rule**: Keep all generated or inspected media inside tool results (returned file paths or `files/<id>` URIs) — **never** inject media back as a new user turn.
 
 ---
 
-## 4. State Management & Mathematical Logic Rules
+## 1. Core Architecture & Standards
 
-1. **DashboardController เป็นศูนย์กลาง (Single Source of Truth)**:
-   - ยอดเงิน, กระแสเงินสด, และตัวชี้วัดสุขภาพการเงินทั้งหมดคำนวณผ่าน Reactive Getters ใน `DashboardController`
-   - ห้ามเขียนสูตรคำนวณเงินสดหรือสุขภาพการเงินซ้ำซ้อนในระดับ Widget UI
-2. **การป้องกันข้อผิดพลาดทางคณิตศาสตร์ (Edge Case Safety)**:
-   - ป้องกัน Division by Zero: เสมอตรวจตัวหาร เช่น `(denominator > 0 ? denominator : 1.0)`
-   - การจำกัดขอบเขตค่า: ใช้ `.clamp(0.0, 1.0)` หรือ `.clamp(0, 100)` เพื่อป้องกัน UI Overflow หรือค่าติดลบที่ไม่พึงประสงค์
-   - การคำนวณวัน: ระวังเดือนที่มี 28, 29, 30, 31 วัน โดยอ้างอิงจาก `DateTime(year, month + 1, 0).day`
-3. **การจัดรูปแบบตัวเลข (Formatting)**:
-   - แสดงยอดเงิน: ใช้ `NumberFormat.currency(locale: 'th_TH', symbol: '฿', decimalDigits: 2 หรือ 0)`
+- **100% Kotlin + Jetpack Compose (Material 3)** with **MVVM + Clean Architecture** (`Compose UI -> @HiltViewModel -> UseCase -> Repository -> Room / DataStore`).
+- **Concurrency**: Kotlin Coroutines & `Flow` / `StateFlow` (`SharingStarted.WhileSubscribed(5_000)`).
+- **Dependency Injection**: Hilt (`@HiltAndroidApp`, `@AndroidEntryPoint`, `@HiltViewModel`, `@Module`).
+- **Navigation**: Jetpack Navigation Compose with `@Serializable` type-safe routes in `AppRoutes.kt`.
+- **Build System**: Gradle Kotlin DSL (`build.gradle.kts`) + Version Catalog (`gradle/libs.versions.toml`).
 
 ---
 
-## 5. Responsive & Dialog Conventions
+## 2. Critical Rules & Zero-Tolerance Constraints
 
-เมื่อสร้างหน้าต่าง Modal, Sheet, หรือ Dialog ใหม่ ให้ทำตาม Pattern นี้เสมอ:
-
-```dart
-static void show(BuildContext context) {
-  HapticFeedback.mediumImpact();
-  final isDesktop = MediaQuery.sizeOf(context).width >= 800;
-
-  if (isDesktop) {
-    Get.dialog(
-      AppGlassDialog(
-        maxWidth: 580,
-        padding: const EdgeInsets.all(24),
-        child: const MyCustomDialog(),
-      ),
-    );
-  } else {
-    Get.bottomSheet(
-      const MyCustomDialog(),
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-    );
-  }
-}
-```
+1. **No Hardcoded Strings**: All user-facing text must live in both `app/src/main/res/values/strings.xml` (EN) and `app/src/main/res/values-th/strings.xml` (TH) with 100% key parity.
+2. **Zero Emojis**: Never use emoji characters in UI, strings, models, or tests. Use Material Icons exclusively (`Icons.AutoMirrored.Rounded.*` where applicable).
+3. **Nothing OS Design System**:
+   - `0.8.dp` hairline borders (`NothingCard`, `NothingBadgePill`).
+   - Squircle radii: `28.dp` cards/dock, `20–22.dp` sheets/secondary cards, `12–14.dp` pills/chips.
+   - Typography: `ShareTechMonoFontFamily` for numbers/balances, `SpaceGroteskFontFamily` for English UI, `PromptFontFamily` for Thai UI, always applying `NothingTypographyHelper.safeLetterSpacing` (`0.15.sp` guard for Thai diacritics).
+   - Status & progress: `NothingLedIndicator` (`isPulsing` for critical/alert states) and `NothingSegmentedBar`.
+   - Dual Theme (Light `#F4F4F6`/`#FFFFFF` + Dark `#000000`/`#121212`) and Overflow Safety (`Modifier.weight(1f)`, `maxLines`, `TextOverflow.Ellipsis`).
+4. **Financial Math & Edge Case Safety**:
+   - Pure Kotlin UseCases (`CalculatePeriodMetricsUseCase`, `CalculateWalletHealthUseCase`, `EvaluateExpressionUseCase`, `ScheduledPaymentUseCases`) are the Single Source of Truth; never duplicate financial formulas in Composables.
+   - Always guard against division by zero, clamp ratios with `.coerceIn(...)`, and clamp month-end schedule dates with `YearMonth.lengthOfMonth()`.
+   - Keep `FlutterBackupDtos` (`version = "2.0.0"`) compatible with historical Money Tracker JSON exports.
 
 ---
 
-## 6. Cloud Database & Synchronization Architecture (ระบบฐานข้อมูลและคลาวด์ซิงค์: Supabase)
+## 3. Cloud Synchronization Blueprint (Supabase PostgreSQL)
 
-**การเลือกโซลูชัน Cloud Database**: **Supabase (PostgreSQL)**  
-เหตุผลที่เลือก: เหมาะสมที่สุดสำหรับแอปการเงิน (FinTech) เนื่องจากมีระบบความสมบูรณ์เชิงสัมพันธ์ (Relational Integrity), การันตีความถูกต้องของธุรกรรมตามมาตรฐาน ACID, ปลอดภัยด้วย Row Level Security (RLS) ที่ระดับฐานข้อมูล และรองรับ Cross-Platform ได้สมบูรณ์แบบทั้ง Mobile (iOS, Android) และ Desktop (Windows, macOS, Web) ผ่านไลบรารีทางการ `supabase_flutter`
-
-### 6.1 โครงสร้างฐานข้อมูล (Database Schema Blueprint)
-- **`profiles`**: เก็บข้อมูลบัญชีผู้ใช้งาน
-  - `id` (uuid, primary key, references `auth.users(id)`)
-  - `email` (text)
-  - `currency_code` (text, default `'THB'`)
-  - `created_at` / `updated_at` (timestamptz)
-- **`budget_plans`**: แผนงบประมาณประจำเดือน
-  - `id` (uuid, primary key)
-  - `user_id` (uuid, references `profiles(id)`, indexed)
-  - `target_daily_allowance` (numeric)
-  - `planned_income` (numeric)
-  - `target_monthly_savings` (numeric)
-  - `planned_fixed_costs` (numeric)
-  - `year_month` (text, e.g. `'2026-09'`)
-  - `updated_at` (timestamptz)
-- **`transactions`**: รายการธุรกรรมทางการเงิน
-  - `id` (uuid, primary key)
-  - `user_id` (uuid, references `profiles(id)`, indexed)
-  - `title` (text)
-  - `amount` (numeric)
-  - `type` (text: `'income'`, `'expense'`, `'savingsInvestment'`)
-  - `cost_nature` (text: `'fixed'`, `'variable'`, null)
-  - `category_name` (text)
-  - `date` (timestamptz)
-  - `note` (text, nullable)
-  - `is_synced` (boolean, default true)
-  - `is_deleted` (boolean, default false - Soft Delete สำหรับซิงค์การลบข้ามอุปกรณ์)
-  - `created_at` / `updated_at` (timestamptz)
-
-### 6.2 ความปลอดภัยและการเข้าถึงข้อมูล (Security & RLS Policies)
-- เปิดใช้งาน **Row Level Security (RLS)** ในทุกตาราง (100% Zero Data Leakage)
-- บังคับนโยบาย: ผู้ใช้มีสิทธิ์อ่าน, เพิ่ม, แก้ไข, และลบได้เฉพาะแถวที่มี `user_id = auth.uid()` เท่านั้น
-
-### 6.3 กลยุทธ์การเชื่อมต่อและการซิงค์ (Offline-First Synchronization)
-1. **Local-First & Offline Resilience**:
-   - แอปยังคงทำงานได้ฉับไวแม้ไม่มีอินเทอร์เน็ต เขียนและอ่านข้อมูลจาก Local Storage ก่อนเสมอ
-   - เมื่อมีการเชื่อมต่ออินเทอร์เน็ต จะทำการ Sync ข้อมูลแบบสองทาง (Two-Way Background Sync)
-2. **Conflict Resolution**:
-   - ใช้หลักการ **Last-Write-Wins (LWW)** โดยตรวจสอบ `updated_at` timestamp ระหว่าง Client และ Remote DB
-3. **Repository Pattern Abstraction**:
-   - ออกแบบ `TransactionRepository` และ `BudgetRepository` เป็น Abstraction Interface
-   - มี `LocalDataSource` และ `SupabaseDataSource` ทำงานร่วมกัน เพื่อให้ UI Controllers ไม่ต้องผูกติดกับเทคโนโลยีฐานข้อมูลโดยตรง
-
----
-
-## 7. Checklist ก่อนส่งมอบงานทุกครั้ง (Pre-Delivery Checklist)
-
-- [ ] **No Hardcoded Strings**: ไม่มีข้อความภาษาไทย/อังกฤษที่เขียนตรงในโค้ด UI (ต้องใช้ `.tr`)
-- [ ] **No Emojis (Icons Only)**: ปราศจาก Emoji ในทุกส่วนของโค้ดและคำแปลภาษา ใช้ Material Icons เท่านั้น
-- [ ] **No Text Overflow**: ไม่มีข้อความหรือตัวเลขที่ล้นขอบจอ หรือถูกตัดขาดจนอ่านไม่รู้เรื่อง
-- [ ] **No Unused Imports / Variables**: ลบตัวแปรและ import ที่ไม่ได้ใช้งานทั้งหมด
-- [ ] **Dual Theme Support**: ทดสอบทั้ง Light Mode และ Dark Mode (สีข้อความและพื้นหลังต้องอ่านออกชัดเจน ไม่กลืนกับพื้นหลัง)
-- [ ] **Responsive Test**: ใช้งานได้สวยงามทั้ง Mobile View และ Desktop Bento Grid View
-- [ ] **Keyboard Accessibility**: รองรับคีย์ลัดที่เกี่ยวข้อง และมี Haptic Feedback เมื่อกดปุ่มหลัก
+- **Offline-First Repository Boundary**: `OfflineFirstRepositories.kt` implements `domain/repository/Repositories.kt` over Room + DataStore today, allowing a future `SupabaseDataSource` (using RLS per `auth.uid()`, soft deletes `is_deleted`, and Last-Write-Wins via `updated_at`) to plug in without changing UseCases or ViewModels.

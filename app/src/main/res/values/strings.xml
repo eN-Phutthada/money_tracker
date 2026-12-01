@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Money Tracker</string>
+    <string name="app_subtitle">PERSONAL FINANCE</string>
+    <string name="design_system_tag">NOTHING OS DESIGN</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_transactions">Activity</string>
+    <string name="nav_budget">Budget</string>
+    <string name="nav_system">System</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">Overview</string>
+    <string name="dashboard_greeting_default">Cashflow Telemetry</string>
+    <string name="dashboard_greeting_named">Hi, %1$s</string>
+    <string name="dashboard_total_balance">NET BALANCE</string>
+    <string name="dashboard_period_balance">PERIOD NET</string>
+    <string name="dashboard_daily_allowance">DAILY QUOTA</string>
+    <string name="dashboard_today_remaining">TODAY REMAINING</string>
+    <string name="dashboard_dynamic_quota">Dynamic Quota: %1$s / day</string>
+    <string name="dashboard_apply_quota">Apply Quota</string>
+    <string name="dashboard_charts_title">CASHFLOW ANALYTICS</string>
+    <string name="dashboard_chart_spline">6M Trend</string>
+    <string name="dashboard_chart_donut">Categories</string>
+    <string name="dashboard_recent_transactions">RECENT ACTIVITY</string>
+    <string name="dashboard_upcoming_payments">UPCOMING SCHEDULES</string>
+    <string name="dashboard_wallet_health">WALLET HEALTH</string>
+    <string name="dashboard_view_all">View All</string>
+    <string name="dashboard_manage">Manage</string>
+    <string name="dashboard_surplus">SURPLUS</string>
+    <string name="dashboard_deficit">DEFICIT</string>
+    <string name="dashboard_hide_balance">Hide balance</string>
+    <string name="dashboard_show_balance">Show balance</string>
+    <string name="dashboard_hidden_amount">••••••</string>
+    <string name="dashboard_empty_recent">No transactions recorded in this period yet.</string>
+    <string name="dashboard_empty_schedules">No upcoming scheduled payments.</string>
+    <string name="dashboard_empty_chart">Add expenses to view category breakdown.</string>
+
+    <!-- Periods -->
+    <string name="period_monthly">Monthly</string>
+    <string name="period_yearly">Yearly</string>
+    <string name="period_all_time">All Time</string>
+    <string name="period_all_time_label">ALL-TIME CUMULATIVE</string>
+
+    <!-- Cashflow Pillars & Nature -->
+    <string name="pillar_income">Income</string>
+    <string name="pillar_expense">Expense</string>
+    <string name="pillar_savings">Savings</string>
+    <string name="pillar_withdrawal">Withdrawal</string>
+    <string name="cost_nature_fixed">Fixed Cost</string>
+    <string name="cost_nature_variable">Variable Cost</string>
+
+    <!-- Common Actions -->
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_add">Add</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_scan_slip">Scan Slip</string>
+    <string name="action_data_management">Data &amp; Backup</string>
+    <string name="action_pin_settings">Security &amp; PIN</string>
+    <string name="action_back">Back</string>
+    <string name="action_pay">Pay</string>
+    <string name="action_skip">Skip</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_confirm">Confirm</string>
+
+    <!-- Wallet Health Diagnostic -->
+    <string name="health_score_fmt">%1$d/100</string>
+    <string name="health_tier_optimal">OPTIMAL</string>
+    <string name="health_tier_healthy">HEALTHY</string>
+    <string name="health_tier_fair">FAIR</string>
+    <string name="health_tier_critical">CRITICAL</string>
+    <string name="health_runway_label">Runway</string>
+    <string name="health_runway_days">%1$d days</string>
+    <string name="health_burn_label">Burn Rate</string>
+    <string name="health_burn_fmt">%1$.1fx</string>
+    <string name="health_suggested_label">Safe Pace</string>
+    <string name="health_dim_pace">Burn Rate &amp; Pace</string>
+    <string name="health_dim_commitment">Fixed Coverage</string>
+    <string name="health_dim_savings">Savings Discipline</string>
+    <string name="health_dim_runway">Cash Runway</string>
+    <string name="health_status_pace_excellent">No variable spend yet</string>
+    <string name="health_status_pace_on_track">On track (%1$d%% spent)</string>
+    <string name="health_status_pace_slightly_fast">Slightly fast (%1$.1fx)</string>
+    <string name="health_status_pace_fast_warning">Fast burn (%1$.1fx)</string>
+    <string name="health_status_pace_critical_fast">Critical burn (%1$.1fx)</string>
+    <string name="health_status_commitment_cleared">Fixed bills cleared</string>
+    <string name="health_status_commitment_secured">100%% covered</string>
+    <string name="health_status_commitment_risk">Covered %1$d%% of fixed bills</string>
+    <string name="health_status_savings_no_target">No savings target set</string>
+    <string name="health_status_savings_leakage">Savings withdrawal detected</string>
+    <string name="health_status_savings_hit">Target achieved</string>
+    <string name="health_status_savings_accumulating">Progress %1$d%%</string>
+    <string name="health_status_runway_sufficient">%1$d days runway</string>
+    <string name="health_status_runway_short">%1$d days (%2$d short)</string>
+
+    <!-- Quick Add & Calculator -->
+    <string name="quick_add_new">New Transaction</string>
+    <string name="quick_add_edit">Edit Transaction</string>
+    <string name="quick_add_title_label">Title</string>
+    <string name="quick_add_note_label">Note (optional)</string>
+    <string name="quick_add_category_label">Category</string>
+    <string name="quick_add_installment_toggle">Installment Plan</string>
+    <string name="quick_add_installment_current">Current Inst.</string>
+    <string name="quick_add_installment_total">Total Inst.</string>
+    <string name="quick_add_installment_lender">Lender (e.g. SPayLater)</string>
+    <string name="quick_add_schedule_toggle">Save as Recurring Schedule</string>
+    <string name="quick_add_auto_record">Auto-record when due</string>
+    <string name="quick_add_invalid_amount">Enter a valid amount greater than 0</string>
+    <string name="freq_one_time">One-time</string>
+    <string name="freq_daily">Daily</string>
+    <string name="freq_weekly">Weekly</string>
+    <string name="freq_monthly">Monthly</string>
+    <string name="freq_yearly">Yearly</string>
+
+    <!-- Categories -->
+    <string name="cat_food">Food &amp; Dining</string>
+    <string name="cat_coffee">Coffee &amp; Drinks</string>
+    <string name="cat_transport">Transport</string>
+    <string name="cat_shopping">Shopping</string>
+    <string name="cat_housing">Housing &amp; Rent</string>
+    <string name="cat_utilities">Utilities &amp; Bills</string>
+    <string name="cat_entertainment">Entertainment</string>
+    <string name="cat_health">Health</string>
+    <string name="cat_installment">Installments</string>
+    <string name="cat_salary">Salary</string>
+    <string name="cat_side_hustle">Side Income</string>
+    <string name="cat_savings">Savings / DCA</string>
+    <string name="cat_savings_withdrawal">Savings Withdrawal</string>
+    <string name="cat_other">Other</string>
+
+    <!-- Slip Scanner -->
+    <string name="slip_scanner_title">On-Device Slip Scanner</string>
+    <string name="slip_pick_single">Pick Slip</string>
+    <string name="slip_pick_batch">Batch Pick</string>
+    <string name="slip_take_photo">Camera</string>
+    <string name="slip_scanning">Decoding QR &amp; Thai OCR on device...</string>
+    <string name="slip_unrecognized">No recognizable Thai bank slip or receipt detected.</string>
+    <string name="slip_duplicate_warning">Possible duplicate transaction detected</string>
+    <string name="slip_confidence_fmt">Confidence %1$d%%</string>
+    <string name="slip_items_count">%1$d items detected</string>
+    <string name="slip_save_all">Save Non-Duplicates (%1$d)</string>
+    <string name="slip_saved_count">Saved %1$d slip(s)</string>
+    <string name="slip_empty_hint">Select one or multiple Thai bank slips / 7-Eleven receipts. 100%% offline.</string>
+
+    <!-- Transactions Ledger -->
+    <string name="transactions_title">Transactions</string>
+    <string name="transactions_search_hint">Search title, category, note...</string>
+    <string name="transactions_filter_all">All</string>
+    <string name="transactions_filter_installments">Installments</string>
+    <string name="transactions_advance_installment">Next Inst.</string>
+    <string name="transactions_installment_badge">Inst. %1$d/%2$d</string>
+    <string name="transactions_view_slip">View Slip</string>
+    <string name="transactions_empty">No matching transactions.</string>
+
+    <!-- Scheduled Payments -->
+    <string name="scheduled_title">Scheduled Payments</string>
+    <string name="scheduled_presets_title">Quick Presets</string>
+    <string name="scheduled_due_today">Due today</string>
+    <string name="scheduled_overdue_days">%1$dd overdue</string>
+    <string name="scheduled_due_in_days">In %1$dd</string>
+    <string name="scheduled_status_paused">PAUSED</string>
+    <string name="scheduled_status_completed">DONE</string>
+    <string name="preset_rent">Monthly Rent</string>
+    <string name="preset_internet">Fiber Internet</string>
+    <string name="preset_phone">Mobile Plan</string>
+    <string name="preset_streaming">Streaming</string>
+    <string name="preset_salary">Monthly Salary</string>
+
+    <!-- Budget -->
+    <string name="budget_title">Budget Plan</string>
+    <string name="budget_presets_title">ALLOCATION PRESETS</string>
+    <string name="budget_preset_50_30_20">50 / 30 / 20</string>
+    <string name="budget_preset_60_20_20">60 / 20 / 20</string>
+    <string name="budget_preset_40_30_30">40 / 30 / 30</string>
+    <string name="budget_planned_income">Planned Income</string>
+    <string name="budget_daily_allowance">Target Daily Allowance</string>
+    <string name="budget_monthly_savings">Target Monthly Savings</string>
+    <string name="budget_fixed_costs">Planned Fixed Costs</string>
+    <string name="budget_pending_salary">Pending Salary (Quota Boost)</string>
+    <string name="budget_auto_sync">Auto-sync fixed costs with schedules</string>
+    <string name="budget_sync_now">Sync Schedules Now</string>
+    <string name="budget_expected_ending">Projected Month-End Balance</string>
+
+    <!-- Security & PIN -->
+    <string name="pin_lock_title">VAULT LOCKED</string>
+    <string name="pin_lock_subtitle">Enter 6-digit PIN or use biometrics</string>
+    <string name="pin_wrong_error">Incorrect PIN. Try again.</string>
+    <string name="pin_biometric_button">Biometric Unlock</string>
+    <string name="pin_biometric_prompt_title">Unlock Money Tracker</string>
+    <string name="pin_biometric_prompt_subtitle">Verify your identity to access ledger</string>
+    <string name="pin_settings_title">Security &amp; PIN</string>
+    <string name="pin_enable_label">Enable 6-Digit App Lock</string>
+    <string name="pin_change_label">Change PIN</string>
+    <string name="pin_disable_label">Disable PIN Lock</string>
+    <string name="pin_biometrics_toggle">Allow Biometric Unlock</string>
+    <string name="pin_enter_new">Enter new 6-digit PIN</string>
+    <string name="pin_confirm_new">Confirm new 6-digit PIN</string>
+    <string name="pin_mismatch">PINs do not match</string>
+    <string name="pin_saved">PIN security updated</string>
+
+    <!-- Data Management -->
+    <string name="data_management_title">Data Management</string>
+    <string name="data_export_json">Export JSON Backup (v2.0.0)</string>
+    <string name="data_export_json_desc">Compatible with Money Tracker Flutter &amp; Android</string>
+    <string name="data_import_json">Restore JSON Backup</string>
+    <string name="data_import_json_desc">Replaces current data with selected backup file</string>
+    <string name="data_export_csv">Export Transactions CSV</string>
+    <string name="data_export_csv_desc">Spreadsheet-ready ledger export</string>
+    <string name="data_clear_all">Clear All Local Data</string>
+    <string name="data_clear_all_desc">Permanently removes transactions &amp; schedules</string>
+    <string name="data_clear_confirm">Are you sure? This deletes all local transactions and schedules.</string>
+    <string name="data_status_exported">Export completed</string>
+    <string name="data_status_restored">Restored %1$d transactions and %2$d schedules</string>
+    <string name="data_status_cleared">All local data cleared</string>
+    <string name="data_status_failed">Operation failed. Check file format.</string>
+
+    <!-- System Settings -->
+    <string name="system_title">System Settings</string>
+    <string name="system_profile_label">Display Name (for Slip Detection)</string>
+    <string name="system_theme_label">Appearance</string>
+    <string name="system_theme_system">System</string>
+    <string name="system_theme_light">Light</string>
+    <string name="system_theme_dark">Dark</string>
+    <string name="system_language_label">Language</string>
+    <string name="system_lang_system">System</string>
+    <string name="system_lang_th">ไทย</string>
+    <string name="system_lang_en">English</string>
+    <string name="system_slip_autosave">Auto-save scanned slips without prompt</string>
+</resources>
